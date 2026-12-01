@@ -1,0 +1,132 @@
+.kb-sr,
+.kb-sr-lanes {
+  display: grid;
+  gap: 14px;
+}
+.kb-sr-lanes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.kb-studio-card.kb-sr-intake {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: linear-gradient(106deg, #253421, #191f18 80%);
+}
+.kb-sr-intake h2 {
+  margin: 5px 0;
+}
+.kb-sr-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font: 11px/1.4 var(--mono);
+  color: #d3dfcc;
+}
+.kb-sr-eyebrow span,
+.kb-sr-state {
+  padding: 3px 7px;
+  border: 1px solid #53614d;
+  border-radius: 4px;
+  font:
+    11px/1.5 Manrope,
+    sans-serif;
+  color: #d1dacb;
+}
+.kb-sr-eyebrow .is-on {
+  color: var(--lime);
+  border-color: #708f55;
+}
+.kb-sr-intake code,
+.kb-sr-intake a {
+  color: var(--lime);
+}
+.kb-sr-intake .kb-sr-note {
+  font-size: 12px;
+  margin-top: 7px;
+}
+.kb-studio-card.kb-sr-lane {
+  gap: 0;
+  padding: 0;
+  min-width: 0;
+  justify-items: stretch;
+}
+.kb-sr-lane-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 14px;
+}
+.kb-sr-lane-head h2 {
+  font-size: 16px;
+}
+.kb-sr-lane-head svg,
+.kb-sr-approve {
+  color: var(--lime);
+}
+.kb-sr-lane-head span {
+  margin-left: auto;
+  font: 12px/1 var(--mono);
+  color: #c4d5bc;
+}
+.kb-sr-lane ul,
+.kb-sr-lane ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.kb-sr-row,
+.kb-sr-empty {
+  padding: 12px 14px;
+  border-top: 1px solid #374131;
+}
+.kb-sr-lane .kb-sr-empty {
+  max-width: none;
+}
+.kb-sr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.kb-sr-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kb-sr-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #defacb;
+  font: 13px/1.5 var(--mono);
+}
+.kb-sr-details a:hover {
+  color: var(--lime);
+  text-decoration: underline;
+}
+.kb-sr-details p {
+  font-size: 12px;
+}
+.kb-sr-actions,
+.kb-sr-indexed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.kb-sr-indexed > span {
+  color: #9daf96;
+  font: 12px/1 var(--mono);
+}
+.kb-sr-actions .button {
+  min-height: 34px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+@media (max-width: 940px) {
+  .kb-sr-lanes,
+  .kb-studio-card.kb-sr-intake {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
