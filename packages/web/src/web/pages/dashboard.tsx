@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  ArrowRight,
   Bot,
   CirclePlay,
   Command as CommandIcon,
@@ -17,6 +16,7 @@ import {
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { Brand } from "../components/brand";
+import { Overview } from "../components/overview";
 
 type Item = { id: string; name: string; message: string; active: boolean; seconds: number };
 type Kind = "commands" | "timers";
@@ -234,7 +234,6 @@ export default function Dashboard() {
     navigate("/demo/chat");
   }
   const activeCommands = commands.filter((t) => t.active);
-  const activeTimers = timers.filter((t) => t.active);
   return (
     <div className="dashboard">
       <header className="dash-header">
@@ -281,54 +280,13 @@ export default function Dashboard() {
             </output>
           )}
           {selected === "overview" && (
-            <>
-              <div className="dash-title">
-                <div className="section-kicker">
-                  <span /> KABBOT / STUDIO
-                </div>
-                <h1>Удирдлагын самбар</h1>
-                <p>Команд, таймераа тохируулаад туршилтын чатад шалгаарай.</p>
-              </div>
-              <div className="stat-grid">
-                <Link to="/demo/commands" className="stat-card">
-                  <span className="feature-icon">
-                    <Terminal size={22} />
-                  </span>
-                  <ArrowRight className="stat-arrow" size={18} />
-                  <strong>{activeCommands.length}</strong>
-                  <span>Идэвхтэй команд</span>
-                </Link>
-                <Link to="/demo/timers" className="stat-card sky">
-                  <span className="feature-icon">
-                    <Timer size={22} />
-                  </span>
-                  <ArrowRight className="stat-arrow" size={18} />
-                  <strong>{activeTimers.length}</strong>
-                  <span>Идэвхтэй таймер</span>
-                </Link>
-                <Link to="/demo/chat" className="stat-card violet">
-                  <span className="feature-icon">
-                    <MessageSquare size={22} />
-                  </span>
-                  <ArrowRight className="stat-arrow" size={18} />
-                  <strong>{messages.filter((m) => m.from === "bot").length}</strong>
-                  <span>Демо хариу</span>
-                </Link>
-              </div>
-              <section className="overview-box">
-                <div className="feature-icon">
-                  <Bot size={24} />
-                </div>
-                <h2>Ботоо туршаад үз</h2>
-                <p>
-                  Туршилтын чатад <code>!hello</code> гэж бичээд Kabbot хэрхэн хариулахыг хараарай.
-                  Демо нь Kick рүү мессеж илгээхгүй.
-                </p>
-                <Link to="/demo/chat" className="button primary">
-                  Чат нээх <ArrowRight size={17} />
-                </Link>
-              </section>
-            </>
+            <Overview
+              commands={commands}
+              timers={timers}
+              messages={messages}
+              setTimers={setTimers}
+              botReplies={messages.filter((m) => m.from === "bot").length}
+            />
           )}
           {(selected === "commands" || selected === "timers") &&
             (() => {
