@@ -6,6 +6,7 @@ export const user = sqliteTable("user", {
   email: text("email").notNull().unique(),
   emailVerified: integer("email_verified", { mode: "boolean" }).notNull().default(false),
   image: text("image"),
+  role: text("role").notNull().default("user"),
   createdAt: time("created_at").notNull(),
   updatedAt: time("updated_at").notNull(),
 });

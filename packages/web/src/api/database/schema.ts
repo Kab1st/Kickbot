@@ -155,3 +155,12 @@ export const songQueue = sqliteTable(
     index("song_expiry").on(t.updated),
   ],
 );
+
+// Editable site copy. `draft` is what admins preview; `published` is what visitors see.
+export const siteContent = sqliteTable("site_content", {
+  key: text("key").primaryKey(),
+  draft: text("draft").notNull(),
+  published: text("published"),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  updatedBy: text("updated_by"),
+});

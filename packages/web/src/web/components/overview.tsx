@@ -10,6 +10,7 @@ import {
   Timer,
   Wand2,
 } from "lucide-react";
+import type { DashboardContent } from "../../api/content-schema";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { Link } from "wouter";
 import "./overview.css";
@@ -18,6 +19,7 @@ type Item = { id: string; name: string; message: string; active: boolean; second
 type Message = { id: string; from: "bot" | "user" | "system"; text: string };
 
 type Props = {
+  welcome: DashboardContent;
   commands: Item[];
   timers: Item[];
   messages: Message[];
@@ -73,7 +75,7 @@ const changes = [
   },
 ];
 
-export function Overview({ commands, timers, messages, setTimers, botReplies }: Props) {
+export function Overview({ welcome, commands, timers, messages, setTimers, botReplies }: Props) {
   const activeCommands = commands.filter((c) => c.active);
   const activeTimers = timers.filter((t) => t.active);
   const sample = activeCommands[0] ?? commands[0];
@@ -90,9 +92,9 @@ export function Overview({ commands, timers, messages, setTimers, botReplies }: 
           <Sparkles size={18} />
         </span>
         <div>
-          <p className="ov-eyebrow">ТАВТАЙ МОРИЛ</p>
-          <h1>Kabbot самбар</h1>
-          <p>Ботын харагдац, командууд, таймер, сүүлийн үйл явдлыг нэг дороос.</p>
+          <p className="ov-eyebrow">{welcome.eyebrow}</p>
+          <h1>{welcome.title}</h1>
+          <p>{welcome.description}</p>
         </div>
       </header>
 

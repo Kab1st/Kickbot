@@ -6,6 +6,7 @@ const Community = lazy(() => import("./pages/community"));
 const Widgets = lazy(() => import("./pages/widgets"));
 const Viewer = lazy(() => import("./pages/viewer"));
 const Studio = lazy(() => import("./pages/studio"));
+const Admin = lazy(() => import("./pages/admin"));
 import { Provider } from "./components/provider";
 import { AgentFeedback, RunableBadge } from "@runablehq/website-runtime";
 
@@ -16,6 +17,11 @@ function App() {
         <Route path="/" component={Index} />
         <Route path="/dashboard" component={Index} />
         <Route path="/demo/:tab?" component={Dashboard} />
+        <Route path="/admin">
+          <Suspense fallback={<output className="adm-msg">Уншиж байна…</output>}>
+            <Admin />
+          </Suspense>
+        </Route>
         <Route path="/dashboard/:tab" component={Dashboard} />
         <Route path="/viewer/:slug?">
           <Suspense

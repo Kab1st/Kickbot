@@ -29,6 +29,13 @@
       "when": 1796036984286,
       "tag": "0003_glossy_famine",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796362827957,
+      "tag": "0004_small_star_brand",
+      "breakpoints": true
     }
   ]
 }

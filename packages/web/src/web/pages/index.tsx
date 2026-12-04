@@ -1,9 +1,12 @@
 import { ArrowRight, ArrowUpRight, Clapperboard, Search, Zap } from "lucide-react";
 import { Link } from "wouter";
 import { Brand } from "../components/brand";
+import { useSiteContent } from "../queries/content";
 import "./portal.css";
 
 export default function Index() {
+  const preview = new URLSearchParams(window.location.search).get("preview") === "1";
+  const landing = useSiteContent(preview).landing;
   return (
     <div className="kb-gate">
       <header className="kb-portal-top">
@@ -18,14 +21,17 @@ export default function Index() {
         <section className="kb-gate-hero" aria-labelledby="gate-title">
           <div className="kb-gate-copy">
             <div className="eyebrow-pill">
-              <Zap size={13} fill="currentColor" /> KICK CREATOR & VIEWER HUB
+              <Zap size={13} fill="currentColor" /> {landing.eyebrow}
             </div>
             <h1 id="gate-title">
-              Kick-ийн <em>хоёр тал.</em>
-              <br />
-              Нэг Kabbot.
+              {landing.title.split("\n").map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
             </h1>
-            <p>Сувгаа удирдах уу, дуртай стримерээ олох уу? Өөрт тохирох хэсгээ сонго.</p>
+            <p>{landing.subtitle}</p>
           </div>
           <div className="kb-gate-art" aria-hidden="true">
             <span className="kb-gate-art-label">KABBOT / ACCESS POINT</span>

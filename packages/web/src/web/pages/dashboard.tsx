@@ -17,6 +17,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { Link, useLocation, useParams } from "wouter";
 import { Brand } from "../components/brand";
 import { Overview } from "../components/overview";
+import { useSiteContent } from "../queries/content";
 
 type Item = { id: string; name: string; message: string; active: boolean; seconds: number };
 type Kind = "commands" | "timers";
@@ -121,6 +122,8 @@ export default function Dashboard() {
   const { tab } = useParams<{ tab?: string }>();
   const [, navigate] = useLocation();
   const selected = tabs.find((t) => t.id === tab)?.id ?? "overview";
+  const preview = new URLSearchParams(window.location.search).get("preview") === "1";
+  const welcome = useSiteContent(preview).dashboard;
   const [commands, setCommands] = useState(() => load("commands"));
   const [timers, setTimers] = useState(() => load("timers"));
   const [messages, setMessages] = useState(initialChat);
@@ -281,6 +284,7 @@ export default function Dashboard() {
           )}
           {selected === "overview" && (
             <Overview
+              welcome={welcome}
               commands={commands}
               timers={timers}
               messages={messages}

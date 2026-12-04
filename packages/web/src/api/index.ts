@@ -5,6 +5,7 @@ import { kickAuth, studioConfigured } from "./auth";
 import { community } from "./routes/community";
 import { creators } from "./routes/creators";
 import { songRequests } from "./routes/song-requests";
+import { content } from "./routes/content";
 import { studio } from "./routes/studio";
 import { finishChatSender, isChatSenderState } from "./kick/chat-sender";
 import { studioBrowserHeaders } from "./kick/browser-origin";
@@ -23,6 +24,7 @@ export const router = {
   community,
   songRequests,
   creators,
+  content,
 };
 
 export type AppRouter = typeof router;
