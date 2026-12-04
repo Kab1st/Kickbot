@@ -475,3 +475,50 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Get started steps */
+.ov-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ov-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #121510;
+  padding: 16px;
+  min-width: 0;
+}
+.ov-step h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ov-step p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ov-step-num {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #0c0f08;
+  font: 800 13px var(--mono);
+}
+@media (max-width: 760px) {
+  .ov-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

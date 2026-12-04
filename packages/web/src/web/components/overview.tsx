@@ -3,6 +3,7 @@ import {
   Bot,
   CirclePlay,
   Gift,
+  LogIn,
   MessageSquare,
   Sparkles,
   Terminal,
@@ -23,6 +24,27 @@ type Props = {
   setTimers: Dispatch<SetStateAction<Item[]>>;
   botReplies: number;
 };
+
+const steps = [
+  {
+    title: "Kick-ээр нэвтрэх",
+    text: "Studio-д Kick аккаунтаараа нэвтэрнэ. Ингэснээр таны сувгийн мэдээлэл холбогдоно.",
+    to: "/studio",
+    cta: "Studio нээх",
+  },
+  {
+    title: "Сувгаа холбох",
+    text: "Kick сувгаа холбоод Kabbot-ийг чатад хариу бичих эрхтэй болгоно.",
+    to: "/studio",
+    cta: "Холбох",
+  },
+  {
+    title: "Команд, таймераа асаах",
+    text: "!hello гэх мэт командууд, таймер, дуудлагын жагсаалтаа идэвхжүүлээд стриммээ эхлүүл.",
+    to: "/demo/commands",
+    cta: "Командууд",
+  },
+];
 
 const changes = [
   {
@@ -125,6 +147,31 @@ export function Overview({ commands, timers, messages, setTimers, botReplies }: 
             )}
           </div>
         </div>
+      </section>
+
+      <section className="ov-block ov-start" aria-labelledby="ov-start-title">
+        <div className="ov-block-head">
+          <div>
+            <p className="ov-eyebrow lime">ЭХЛЭХ</p>
+            <h2 id="ov-start-title">Стриммээ 3 алхамд асаа</h2>
+          </div>
+        </div>
+        <ol className="ov-steps">
+          {steps.map(({ title, text, to, cta }, i) => (
+            <li key={title} className="ov-step">
+              <span className="ov-step-num" aria-hidden="true">
+                {i === 0 ? <LogIn size={15} /> : i + 1}
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Link to={to} className="ov-link">
+                  {cta} <ArrowRight size={15} />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="ov-block" aria-labelledby="ov-changes-title">
